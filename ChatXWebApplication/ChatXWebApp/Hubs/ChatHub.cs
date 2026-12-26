@@ -13,13 +13,5 @@ namespace ChatXWebApp.Hubs
 
             await base.OnConnectedAsync();
         }
-
-        public async Task SendToUser(string targetUserId, MessagesResponse msgRes)
-        {
-            await Clients.User(targetUserId).SendAsync("ReceiveMessage", msgRes);
-
-            await Clients.Caller
-               .SendAsync("ReceiveMessage", msgRes);
-        }
     }
 }
